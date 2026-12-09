@@ -1,13 +1,10 @@
 import Image from "@/components/SmartImage";
 import Link from "next/link";
 import { ArrowRight, Compass, Factory, Ruler, Target } from "lucide-react";
-import { CTASection } from "@/components/CTASection";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import { ShopFloorVideo } from "@/components/ShopFloorVideo";
-import { publicFileExists } from "@/lib/media";
-import { ADDRESS_LINES, COMPANY, MILESTONES, SHOP_FLOOR_VIDEOS } from "@/content/company";
+import { ADDRESS_LINES, COMPANY } from "@/content/company";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
@@ -26,29 +23,6 @@ const MISSION_POINTS = [
   "Achieve sustainable, long-term growth.",
 ];
 
-const INFRASTRUCTURE = [
-  {
-    title: "Cutting & profiling",
-    description:
-      "Sheet metal is cut to the required profile before forming, keeping the enclosure or panel geometry consistent.",
-  },
-  {
-    title: "CNC forming",
-    description:
-      "Programmed press braking produces folds, enclosure bodies and mounting plates to drawing dimensions.",
-  },
-  {
-    title: "Welding & fabrication bays",
-    description:
-      "Welding stations handle enclosure fabrication, frames and structural assemblies under EN 15085-2 certification.",
-  },
-  {
-    title: "Finishing & inspection",
-    description:
-      "Grinding, dressing and dimensional verification are carried out before components move to packing.",
-  },
-];
-
 const WORKFLOW = [
   "Drawing & scope review",
   "Sheet cutting",
@@ -59,7 +33,6 @@ const WORKFLOW = [
 ];
 
 export default function AboutPage() {
-  const shopVideos = SHOP_FLOOR_VIDEOS.filter((video) => publicFileExists(video.videoSrc));
   return (
     <>
       <PageHero
@@ -150,112 +123,6 @@ export default function AboutPage() {
                     </div>
                   ))}
                 </dl>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Company history */}
-      <section className="section band">
-        <div className="container-page">
-          <SectionHeading
-            index="02"
-            eyebrow="Company History"
-            title="Nearly three decades of steady manufacturing growth."
-            description="A short account of how the workshop developed — from a fabrication unit in 1997 to a certified supplier for established industrial OEMs."
-          />
-
-          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            {MILESTONES.map((milestone, index) => (
-              <Reveal as="li" key={milestone.year} delay={index * 0.06}>
-                <div className="glass-card glass-card-hover h-full pt-5">
-                  <p className="font-display text-[0.88rem] font-extrabold tracking-[0.08em] text-sky-deep uppercase">
-                    {milestone.year}
-                  </p>
-                  <h3 className="mt-2 text-[1.04rem] leading-snug">{milestone.title}</h3>
-                  <p className="mt-2 text-[0.9rem] leading-relaxed text-ink">
-                    {milestone.description}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Facility & infrastructure */}
-      <section className="section">
-        <div className="container-page">
-          <SectionHeading
-            index="03"
-            eyebrow="Facility & Infrastructure"
-            title="A 23,000 sq. ft. facility in Thane West."
-            description="Production is arranged by process so that a job moves from cut sheet to finished assembly without leaving the works."
-            action={{ href: "/capabilities", label: "See the processes" }}
-          />
-
-          <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
-            <Reveal className="lg:col-span-7">
-              <figure>
-                <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-mist shadow-panel ring-1 ring-white/80">
-                  <Image
-                    src="/images/parker-cng-dispenser-line.webp"
-                    alt="Row of finished CNG dispenser cabinets staged on the Desmi factory floor"
-                    fill
-                    loading="lazy"
-                    sizes="(max-width: 1024px) 100vw, 58vw"
-                    className="object-cover"
-                  />
-                </div>
-                <figcaption className="mt-2.5 text-[0.76rem] text-ink/60">
-                  Finished CNG dispenser cabinets staged on the production floor, Thane West.
-                </figcaption>
-              </figure>
-            </Reveal>
-
-            <Reveal className="lg:col-span-5" delay={0.08}>
-              <ul className="divide-y divide-navy/10 border-y border-navy/10">
-                {INFRASTRUCTURE.map((item) => (
-                  <li key={item.title} className="flex gap-4 py-4">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-sky" aria-hidden="true" />
-                    <div>
-                      <h3 className="text-[1rem] leading-snug font-semibold text-navy">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1 text-[0.9rem] leading-relaxed text-ink">
-                        {item.description}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
-            <Reveal>
-              <div className="relative aspect-[16/9] overflow-hidden rounded-lg bg-mist shadow-panel ring-1 ring-white/80">
-                <Image
-                  src="/images/knorr-bremse-lhb-brake-frame.webp"
-                  alt="LHB brake frame assembly with fitted components on a workshop bench"
-                  fill
-                  loading="lazy"
-                  sizes="(max-width: 640px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-            </Reveal>
-            <Reveal delay={0.06}>
-              <div className="relative aspect-[16/9] overflow-hidden rounded-lg bg-mist shadow-panel ring-1 ring-white/80">
-                <Image
-                  src="/images/diesel-loco-assembly.webp"
-                  alt="Welded black frame with yellow equipment housing for a diesel locomotive"
-                  fill
-                  loading="lazy"
-                  sizes="(max-width: 640px) 100vw, 50vw"
-                  className="object-cover"
-                />
               </div>
             </Reveal>
           </div>
@@ -378,31 +245,8 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {shopVideos.length > 0 ? (
-          <div className="mt-16 border-t border-navy/10 pt-12">
-            <div className="mb-7 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="eyebrow">Shop-Floor Reel</p>
-                <h3 className="mt-2 text-[clamp(1.35rem,2.4vw,1.85rem)] leading-tight">
-                  Production stages in operation.
-                </h3>
-              </div>
-              <p className="max-w-md text-[0.9rem] leading-relaxed text-ink">
-                Switch between profiling, CNC forming, structural welding and enclosure
-                fabrication.
-              </p>
-            </div>
-            <ShopFloorVideo items={shopVideos} initialId={shopVideos[0]?.id} />
-          </div>
-          ) : null}
         </div>
       </section>
-
-      <CTASection
-        title="Discuss your next fabrication requirement."
-        description="Send us the component, quantity and drawing status — our team will confirm feasibility and respond with the next steps."
-        eyebrow="Work with Desmi"
-      />
     </>
   );
 }

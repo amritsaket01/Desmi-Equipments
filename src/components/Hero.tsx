@@ -136,21 +136,6 @@ export function Hero({ video }: HeroProps) {
             through precision manufacturing and trusted engineering expertise.
           </p>
 
-          <div
-            className="rise mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
-            style={delay(0.46)}
-          >
-            <Link href="/capabilities" className="btn-primary group">
-              Explore Capabilities
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </Link>
-            <Link href="/contact" className="btn-ghost-light">
-              Contact Our Team
-            </Link>
-          </div>
         </div>
 
         <div className="mt-10 flex flex-col gap-4 lg:mt-14 lg:flex-row lg:items-end lg:justify-between">
@@ -190,6 +175,22 @@ export function Hero({ video }: HeroProps) {
               )}
             </button>
           ) : null}
+        </div>
+
+        <div
+          className="rise mt-6 flex flex-col gap-3 sm:flex-row sm:items-center"
+          style={delay(0.72)}
+        >
+          <Link href="/capabilities" className="btn-primary group">
+            Explore Capabilities
+            <ArrowRight
+              className="h-4 w-4 transition-transform group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </Link>
+          <Link href="/contact" className="btn-ghost-light">
+            Contact Our Team
+          </Link>
         </div>
       </div>
     </section>

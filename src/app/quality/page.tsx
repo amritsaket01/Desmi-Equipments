@@ -2,7 +2,6 @@ import Image from "@/components/SmartImage";
 import Link from "next/link";
 import { ArrowRight, Check, ShieldCheck } from "lucide-react";
 import { CertificationSection } from "@/components/CertificationSection";
-import { CTASection } from "@/components/CTASection";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -205,12 +204,6 @@ export default function QualityPage() {
         </div>
       </section>
 
-      <CTASection
-        title="Need our quality documentation?"
-        description="Certification copies, inspection practices and vendor registration details can be shared directly with your procurement or quality team."
-        eyebrow="Quality enquiry"
-        primaryLabel="Contact our team"
-      />
     </>
   );
 }

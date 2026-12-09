@@ -242,6 +242,9 @@ export default function ContactPage() {
             <Link href="/projects" className="link-arrow">
               View products & projects
             </Link>
+            <Link href="/about" className="link-arrow">
+              About Desmi
+            </Link>
           </div>
         </div>
       </section>

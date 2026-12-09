@@ -1,7 +1,6 @@
 import Image from "@/components/SmartImage";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { CTASection } from "@/components/CTASection";
 import { PageHero } from "@/components/PageHero";
 import { ProductCategories } from "@/components/ProductCategories";
 import { ProjectGallery } from "@/components/ProjectGallery";
@@ -157,12 +156,6 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      <CTASection
-        title="Have a component or assembly to manufacture?"
-        description="Send the drawing reference, quantity and delivery expectation. Our team will review the manufacturing route and respond directly."
-        eyebrow="Project enquiry"
-        primaryLabel="Start a project enquiry"
-      />
     </>
   );
 }

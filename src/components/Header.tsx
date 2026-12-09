@@ -9,12 +9,11 @@ import { ADDRESS_LINES, COMPANY, PRODUCT_CATEGORIES } from "@/content/company";
 
 const PRIMARY_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About Us" },
-  { href: "/capabilities", label: "Capabilities" },
   { href: "/projects", label: "Products & Projects", menu: true },
+  { href: "/capabilities", label: "Capabilities" },
   { href: "/quality", label: "Quality" },
-  { href: "/clients", label: "Clients" },
   { href: "/contact", label: "Contact" },
+  { href: "/about", label: "About Us" },
 ] as const;
 
 /**

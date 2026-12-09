@@ -4,7 +4,6 @@ import { ArrowRight, Check, Cog, Gauge, Handshake } from "lucide-react";
 import { CertificationSection } from "@/components/CertificationSection";
 import { CapabilityGrid } from "@/components/CapabilityGrid";
 import { ClientGrid } from "@/components/ClientGrid";
-import { CTASection } from "@/components/CTASection";
 import { FacilityGallery } from "@/components/FacilityGallery";
 import { Hero } from "@/components/Hero";
 import { ProjectGallery } from "@/components/ProjectGallery";
@@ -326,9 +325,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* 09 — Contact CTA (footer follows from layout) */}
-      <CTASection />
     </>
   );
 }
